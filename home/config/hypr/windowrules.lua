@@ -38,6 +38,12 @@ hl.window_rule({
 	},
 	tile = true, -- sway: floating disable
 	border_size = 0, -- sway: border none
+	-- Deny the game's fullscreen request (Proton sets _NET_WM_STATE_FULLSCREEN
+	-- in Windowed Fullscreen mode): keeps the window tiled so the noctalia
+	-- bar stays visible and other windows don't lose focus. The window still
+	-- fills the workspace via tile=true. "maximize" is repeated because a
+	-- later rule's suppress_event replaces the global one above.
+	suppress_event = "fullscreen maximize",
 	-- Locks the cursor to the (full-monitor) game window, i.e. confines it to
 	-- the gaming monitor while playing. Deliberately NOT set on the Awakened
 	-- PoE Trade overlay: there it would lock the cursor inside the small
@@ -60,11 +66,11 @@ hl.window_rule({
 
 -- Awakened PoE Trade
 -- Rule set per upstream issue SnosMe/awakened-poe-trade#1752 (confirmed
--- working on Hyprland 0.53+). Do NOT add no_focus: the focus-stealing bug
--- was in electron-overlay-window 4.0.1, fixed in 4.0.2 (bundled since APT
--- 3.28.101); the app manages focus itself. The app must run as an X11
--- client on Wayland or the overlay never appears (#1738) — see the wrapper
--- in home/apps.mod.nix.
+-- working on Hyprland 0.53+). The app must run as an X11 client on Wayland
+-- or the overlay never appears (#1738) — see the wrapper in home/apps.mod.nix.
+-- Focus rules mirror Exiled Exchange 2: APT's X11 activation requests were
+-- stealing focus from the game, so ignore them and never focus the overlay
+-- window automatically.
 hl.window_rule({
 	match = { class = [[^(awakened-poe-trade|Awakened-poe-trade)$]] },
 	float = true,
@@ -73,11 +79,16 @@ hl.window_rule({
 	no_shadow = true,
 	no_anim = true,
 	no_follow_mouse = true,
-  confine_pointer = true,
+	no_focus = true,
+	focus_on_activate = false,
+	-- Never let the overlay go fullscreen (hides noctalia, steals focus);
+	-- "maximize" is repeated because a later rule's suppress_event replaces
+	-- the global one above.
+	suppress_event = "fullscreen maximize",
 	-- Pin to PoE's workspace (steam_app_* rule assigns ws 8) so the overlay
 	-- always spawns over the game, never on the other monitor's workspace.
 	-- "silent" = don't switch to it, same as the Exiled Exchange 2 rule.
-	workspace = "8 silent",
+	workspace = "4 silent",
 })
 
 -- Exiled Exchange 2
@@ -87,7 +98,7 @@ hl.window_rule({
 	border_size = 0,
 	no_focus = true, -- sway: no_focus
 	focus_on_activate = false, -- sway: urgent disable
-	workspace = "8 silent", -- sway: assign workspace number 8
+	workspace = "4 silent", -- sway: assign workspace number 8
 	no_blur = true,
 	no_shadow = true,
 	opaque = true,
@@ -158,7 +169,7 @@ hl.window_rule({
 hl.window_rule({ match = { class = [[^NoiseTorch$]] }, workspace = "9 silent" })
 hl.window_rule({ match = { class = [[^vesktop|discord$]] }, workspace = "3 silent" })
 hl.window_rule({ match = { class = [[^steam$]] }, workspace = "6 silent" })
-hl.window_rule({ match = { class = [[^steam_app_.*$]] }, workspace = "8 silent" })
+hl.window_rule({ match = { class = [[^steam_app_.*$]] }, workspace = "4 silent" })
 
 -- sway: mouse_warping container
 -- Hyprland already warps the cursor when focus changes via keybinds

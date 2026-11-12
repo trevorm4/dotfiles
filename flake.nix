@@ -45,6 +45,14 @@
       url = "github:trevorm4/sway-ahk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    metrolist = {
+      url = "github:MetrolistGroup/Metrolist";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

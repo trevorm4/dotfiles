@@ -17,7 +17,9 @@ let
 in
 {
   imports = [
-    (mkAliasOptionModule [ "programs" ] [ "rum" "programs" ])
+    (mkAliasOptionModule [ "programs" "fish" ] [ "rum" "programs" "fish" ])
+    (mkAliasOptionModule [ "programs" "starship" ] [ "rum" "programs" "starship" ])
+    (mkAliasOptionModule [ "programs" "zsh" ] [ "rum" "programs" "zsh" ])
   ]
   ++ importDir ./home;
 }

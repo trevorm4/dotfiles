@@ -46,6 +46,7 @@ let
     shutdown = "systemctl poweroff";
     tarnow = "tar -acf ";
     uf = "uwufetch";
+    unrar = "unrar-free";
     untar = "tar -zxvf ";
     update = "sudo pacman -Syu";
     wget = "wget -c ";

@@ -27,8 +27,20 @@ end)
 
 hl.bind(mod .. " + E", hl.dsp.layout("togglesplit")) -- sway: layout toggle split (dwindle only)
 
--- Make the current focus fullscreen
-hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
+-- Make the current focus fullscreen — except PoE and the Awakened PoE Trade
+-- overlay: the suppress_event rules in windowrules.lua only block
+-- client-requested fullscreen; this dispatcher bypasses them, so filter by
+-- class here. A window already in fullscreen is still allowed to exit it
+-- (defensive — the rules should prevent ever getting there).
+local no_fullscreen_classes =
+    "^(pathofexilesteam%.exe|steam_app_238960|steam_app_2694490|awakened%-poe%-trade|Awakened%-poe%-trade)$"
+hl.bind(mod .. " + F", function()
+    local win = hl.get_active_window()
+    if win and win.fullscreen == 0 and win.class:match(no_fullscreen_classes) then
+        return
+    end
+    hl.dispatch(hl.dsp.window.fullscreen())
+end)
 
 -- Toggle the current focus between tiling and floating mode
 hl.bind(mod .. " + SHIFT + space", hl.dsp.window.float({ action = "toggle" }))

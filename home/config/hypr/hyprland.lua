@@ -78,6 +78,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY XAUTHORITY")
     hl.exec_cmd("systemctl --user set-environment XAUTHORITY=/home/trevor/.Xauthority")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY")
+    -- Activate the session target; required for xdg-desktop-portal (screen
+    -- sharing picker) and other units bound to graphical-session.target.
+    hl.exec_cmd("systemctl --user start hyprland-session.target")
 end)
 
 -- sway: include /etc/sway/config.d/* — NixOS sway-module drop-ins;

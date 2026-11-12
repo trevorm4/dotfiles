@@ -8,6 +8,7 @@ _: {
       killall
       tmux
       discord
+      unrar-free
       vim
       watchman
       wezterm
