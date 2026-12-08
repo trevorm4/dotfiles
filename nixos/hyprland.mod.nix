@@ -19,17 +19,4 @@ _: {
       after = [ "graphical-session-pre.target" ];
     };
   };
-
-  flake.hjemModules.hyprland = { pkgs, ... }: {
-    packages = with pkgs; [
-      grim
-      hypridle
-      hyprlock
-      hyprshutdown
-      slurp
-      swappy
-      wl-clipboard
-      xclip
-    ];
-  };
 }

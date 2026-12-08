@@ -5,10 +5,4 @@ _: {
       pulse.enable = true;
     };
   };
-
-  flake.hjemModules.audio = { pkgs, ... }: {
-    packages = with pkgs; [
-      easyeffects
-    ];
-  };
 }
