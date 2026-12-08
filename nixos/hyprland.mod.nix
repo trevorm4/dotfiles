@@ -3,7 +3,7 @@ _: {
     # nixpkgs-unstable carries the latest upstream release (0.56.2).
     programs.hyprland = {
       enable = true;
-      # Plain session like sway (no uwsm); systemd env import is handled
+      # Plain session (no uwsm); systemd env import is handled
       # by hyprland.lua on startup.
       withUWSM = false;
     };

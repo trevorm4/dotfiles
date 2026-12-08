@@ -41,8 +41,8 @@
       url = "github:trevorm4/migraine-diary";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    sway-ahk = {
-      url = "github:trevorm4/sway-ahk";
+    hypr-ahk = {
+      url = "github:trevorm4/hypr-ahk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     metrolist = {

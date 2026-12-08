@@ -6,7 +6,6 @@ _: {
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
       config = {
-        sway.default = lib.mkForce "wlr;gtk";
         # Route Hyprland sessions to the hyprland backend (installed by
         # programs.hyprland) so screen/window sharing uses the Hyprland
         # picker; gtk stays as fallback for file choosers etc.

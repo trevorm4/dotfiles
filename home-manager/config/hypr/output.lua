@@ -1,5 +1,5 @@
--- Monitors (mirrors sway's `output` file).
--- Outputs are matched by description, same as the sway config.
+-- Monitor configuration.
+-- Outputs are matched by description.
 
 hl.monitor({
     output = "desc:BNQ BenQ GW2480 Y8K0070301Q",

@@ -203,6 +203,26 @@
         "type": "github"
       }
     },
+    "hypr-ahk": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796710727,
+        "narHash": "sha256-VxqfMJkiBRdlpD/XC/eEt2mjvyuhUxZQMOF8pP07BzE=",
+        "owner": "trevorm4",
+        "repo": "hypr-ahk",
+        "rev": "b4037e1670917c0d72b2d3c3bd8ce21890055c0f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "trevorm4",
+        "repo": "hypr-ahk",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1763762820,
@@ -340,34 +360,14 @@
         "hjem": "hjem",
         "hjem-rum": "hjem-rum",
         "hunk": "hunk",
+        "hypr-ahk": "hypr-ahk",
         "llm-agents": "llm-agents",
         "luciole": "luciole",
         "metrolist": "metrolist",
         "migraine-diary": "migraine-diary",
         "nixpkgs": "nixpkgs",
-        "sway-ahk": "sway-ahk",
         "systems": "systems_4",
         "treefmt-nix": "treefmt-nix_3"
-      }
-    },
-    "sway-ahk": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796021602,
-        "narHash": "sha256-lAFe6ElMFUOXxEWeLUf+5gFMawuN2K+oJDf/HtKrmKk=",
-        "owner": "trevorm4",
-        "repo": "sway-ahk",
-        "rev": "a2b92d54288118b75cab2fa1ec57ebdc48e5c4e2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "trevorm4",
-        "repo": "sway-ahk",
-        "type": "github"
       }
     },
     "systems": {

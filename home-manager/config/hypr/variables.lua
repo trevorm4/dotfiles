@@ -1,4 +1,4 @@
--- Shared values, mirroring sway's `set` variables.
+-- Shared config values.
 return {
     mod = "SUPER",
 

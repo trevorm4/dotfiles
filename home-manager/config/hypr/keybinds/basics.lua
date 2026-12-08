@@ -1,4 +1,4 @@
--- Basic focus/move/workspace binds (mirrors sway's keybinds/basics).
+-- Basic focus/move/workspace binds.
 local vars = require("variables")
 local mod  = vars.mod
 
@@ -27,9 +27,9 @@ end
 -- audio
 hl.bind(mod .. " + grave", hl.dsp.exec_cmd("noctalia msg mic-mute"))
 
--- Autoclick on the mouse back button (sway: bindsym --whole-window button8).
+-- Autoclick on the mouse back button.
 -- X11 button8 = evdev BTN_SIDE = mouse:275. non_consuming passes the click
--- through to the window, like sway's --whole-window does.
+-- through to the window.
 hl.bind("mouse:275", hl.dsp.exec_cmd("~/.config/hypr/scripts/autoclick"),      { non_consuming = true })
 hl.bind("mouse:275", hl.dsp.exec_cmd("~/.config/hypr/scripts/stop_autoclick"), { non_consuming = true, release = true })
 
@@ -43,8 +43,7 @@ hl.bind(mod .. " + SHIFT + O", hl.dsp.focus({ window = [[title:^PD2Trader$]] }))
 -- Return focus to Diablo II (Wine window)
 hl.bind(mod .. " + SHIFT + D", hl.dsp.focus({ window = [[class:^game\.exe$]] }))
 
--- Quick-hide/show overlay via the "pd2overlay" special workspace
--- (hyprland's scratchpad equivalent of sway's `[con_mark=...] scratchpad show`)
+-- Quick-hide/show overlay via the "pd2overlay" special workspace (scratchpad).
 hl.bind(mod .. " + SHIFT + P", function()
     hl.dispatch(hl.dsp.window.float({ window = [[title:^PD2Trader$]], action = "enable" }))
     hl.dispatch(hl.dsp.window.move({ window = [[title:^PD2Trader$]], workspace = "special:pd2overlay" }))

@@ -1,6 +1,6 @@
--- Window rules, translated from sway's `windowrules` file.
+-- Window rules.
 -- Note: in Hyprland `class` matches both the X11 class and the Wayland
--- app_id, so sway's `[app_id=...]` rules below also use `class`.
+-- app_id.
 -- Rules are evaluated top to bottom; the last match wins.
 
 -- Useful defaults from the upstream example config:
@@ -36,8 +36,8 @@ hl.window_rule({
 	match = {
 		class = [[^(pathofexilesteam\.exe|steam_app_238960|steam_app_2694490)$]],
 	},
-	tile = true, -- sway: floating disable
-	border_size = 0, -- sway: border none
+	tile = true,
+	border_size = 0,
 	-- Deny the game's fullscreen request (Proton sets _NET_WM_STATE_FULLSCREEN
 	-- in Windowed Fullscreen mode): keeps the window tiled so the noctalia
 	-- bar stays visible and other windows don't lose focus. The window still
@@ -57,8 +57,7 @@ hl.window_rule({
 	match = { class = [[^steam_app_1974050$]] },
 	tile = true,
 	border_size = 0,
-	-- Locks the mouse cursor to the window (the rule that had no sway
-	-- equivalent; see the sway config's comment). Hyprland also honors
+	-- Locks the mouse cursor to the window. Hyprland also honors
 	-- client pointer-constraint requests by default, so Proton's
 	-- ClipCursor() works either way.
 	confine_pointer = true,
@@ -96,9 +95,9 @@ hl.window_rule({
 	match = { class = [[^exiled-exchange-2$]] },
 	float = true,
 	border_size = 0,
-	no_focus = true, -- sway: no_focus
-	focus_on_activate = false, -- sway: urgent disable
-	workspace = "4 silent", -- sway: assign workspace number 8
+	no_focus = true,
+	focus_on_activate = false,
+	workspace = "4 silent",
 	no_blur = true,
 	no_shadow = true,
 	opaque = true,
@@ -107,7 +106,7 @@ hl.window_rule({
 -- Diablo II (Project Diablo 2)
 hl.window_rule({
 	match = { class = [[^game\.exe$]] },
-	fullscreen = true, -- sway: floating disable, fullscreen enable
+	fullscreen = true,
 })
 
 -- ============================================================================
@@ -121,8 +120,8 @@ hl.window_rule({
 	match = { class = [[^com\.pd2-trader\.app$]] },
 	float = true,
 	border_size = 0,
-	no_focus = true, -- sway: no_focus
-	focus_on_activate = false, -- sway: urgent disable
+	no_focus = true,
+	focus_on_activate = false,
 	tag = "+pd2trader",
 })
 
@@ -165,15 +164,13 @@ hl.window_rule({
 	focus_on_activate = true,
 })
 
--- Workspace assignments (sway: assign ...). "silent" = don't switch to it.
+-- Workspace assignments. "silent" = don't switch to it.
 hl.window_rule({ match = { class = [[^NoiseTorch$]] }, workspace = "9 silent" })
 hl.window_rule({ match = { class = [[^vesktop|discord$]] }, workspace = "3 silent" })
 hl.window_rule({ match = { class = [[^steam$]] }, workspace = "6 silent" })
 hl.window_rule({ match = { class = [[^steam_app_.*$]] }, workspace = "4 silent" })
 
--- sway: mouse_warping container
--- Hyprland already warps the cursor when focus changes via keybinds
--- (cursor:no_warps defaults to false); also warp on workspace switches.
+-- Warp the cursor on workspace switches (also warps on focus changes by default).
 hl.config({
 	cursor = {
 		warp_on_change_workspace = 1,

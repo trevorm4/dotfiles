@@ -1,6 +1,6 @@
--- Workspace -> monitor assignments (mirrors sway's `workspaces` file).
+-- Workspace -> monitor assignments.
 -- Odd workspaces on the BenQ, even ones on the ZOWIE.
--- persistent = true keeps workspaces alive like sway's always are.
+-- persistent = true keeps workspaces alive across reloads.
 
 local BENQ  = "desc:BNQ BenQ GW2480 Y8K0070301Q"
 local ZOWIE = "desc:BNQ ZOWIE XL LCD T6L00798SL0"

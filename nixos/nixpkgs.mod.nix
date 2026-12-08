@@ -11,7 +11,7 @@ _: {
           metrolist = inputs.metrolist.packages.${final.system}.default;
           etor = final.callPackage ../pkgs/etor.nix { };
           pd2-trade = final.callPackage ../pkgs/pd2-trade.nix { };
-          sway-ahk = inputs.sway-ahk.packages.${final.stdenv.hostPlatform.system}.default;
+          hypr-ahk = inputs.hypr-ahk.packages.${final.stdenv.hostPlatform.system}.default;
           awakened-poe-trade =
             (prev.awakened-poe-trade.override {
               electron = final.electron_43;
