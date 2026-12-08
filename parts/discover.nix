@@ -14,5 +14,5 @@ in
     default = { };
   };
 
-  imports = discover ./../modules ++ discover ./../home;
+  imports = discover ./../nixos ++ discover ./../home-manager;
 }

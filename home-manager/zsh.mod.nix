@@ -1,6 +1,6 @@
 _: {
   flake.hjemModules.zsh = {
-    programs.zsh = {
+    rum.programs.zsh = {
       enable = true;
       initConfig = ''
         ZSH_DISABLE_COMPFIX=true

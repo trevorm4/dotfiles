@@ -14,5 +14,12 @@ _: {
     services.xserver.enable = true;
 
     services.journald.storage = "persistent";
+
+    time.timeZone = "America/Los_Angeles";
+    system.stateVersion = "26.05";
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
   };
 }

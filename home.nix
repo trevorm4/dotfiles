@@ -1,25 +1,25 @@
-{ lib, ... }:
-let
-  inherit (lib.modules) mkAliasOptionModule;
-
-  importHjem =
-    name: dir:
-    (import (dir + "/${name}") { })
-    .flake.hjemModules.${builtins.replaceStrings [ ".mod.nix" ] [ "" ] name};
-
-  importDir =
-    dir:
-    builtins.map (name: importHjem name dir) (
-      builtins.filter (f: builtins.match ".*\\.mod\\.nix" f != null) (
-        builtins.attrNames (builtins.readDir dir)
-      )
-    );
-in
-{
-  imports = [
-    (mkAliasOptionModule [ "programs" "fish" ] [ "rum" "programs" "fish" ])
-    (mkAliasOptionModule [ "programs" "starship" ] [ "rum" "programs" "starship" ])
-    (mkAliasOptionModule [ "programs" "zsh" ] [ "rum" "programs" "zsh" ])
-  ]
-  ++ importDir ./home;
+{ inputs, ... }: {
+  hjem = {
+    extraModules = [
+      inputs.luciole.hjemModules.default
+      inputs.hjem-rum.hjemModules.hjem-rum
+    ];
+    users.trevor =
+      { lib, ... }:
+      let
+        baseDir = ./home-manager;
+        importHjem =
+          name:
+          let
+            modName = builtins.replaceStrings [ ".mod.nix" ] [ "" ] name;
+          in
+          (import (baseDir + "/${name}") { }).flake.hjemModules.${modName};
+      in
+      {
+        imports = import ./lib/import-dir.nix {
+          dir = baseDir;
+          importModule = importHjem;
+        };
+      };
+  };
 }

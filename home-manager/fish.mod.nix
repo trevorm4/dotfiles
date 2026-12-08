@@ -56,7 +56,7 @@ let
 in
 {
   flake.hjemModules.fish = {
-    programs.fish = {
+    rum.programs.fish = {
       enable = true;
       inherit aliases;
       functions = {

@@ -1,7 +1,7 @@
 _: {
   flake.hjemModules.apps = { pkgs, ... }: {
     packages = with pkgs; [
-     (symlinkJoin {
+      (symlinkJoin {
         name = "awakened-poe-trade-x11";
         paths = [ awakened-poe-trade ];
         nativeBuildInputs = [ makeWrapper ];

@@ -1,6 +1,6 @@
 _: {
   flake.hjemModules.starship = {
-    programs.starship = {
+    rum.programs.starship = {
       enable = true;
       integrations = {
         fish.enable = true;
